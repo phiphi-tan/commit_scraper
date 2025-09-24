@@ -20,13 +20,13 @@ cd "$REPO_DIR"
 git log --pretty=format:"%H" | while IFS= read -r sha; do
     # ci: strict ISO 8601-like format
     # ct: UNIX timestamp
-    ts=$(git show -s --format=%ci "$sha")
+    timestamp=$(git show -s --format=%ct "$sha")
     # save it one level above as we entered into the scraped repo
-    out=".$OUT_DIR/${ts}.txt"
+    out=".$OUT_DIR/${timestamp}.txt"
     
     # save file content at that commit
     if git show "${sha}:${FILE_PATH}" > "$out" 2>/dev/null; then
-        echo "Saved $out"
+        echo "Saved $out ($(date -d @"$timestamp"))"
     else
         echo "Warning: $FILE_PATH not present at commit: $sha"
     fi
